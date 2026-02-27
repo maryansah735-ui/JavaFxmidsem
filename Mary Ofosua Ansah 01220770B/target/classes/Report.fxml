@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.template.ui.ReportController"
+            style="-fx-background-color: #f4f6f9; -fx-font-family: 'Segoe UI';">
+
+    <!-- TOP HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: linear-gradient(to right, #4e73df, #1cc88a); -fx-padding: 15;">
+            <Label text="📊 Report Center"
+                   style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER CONTENT -->
+    <center>
+        <HBox spacing="25" style="-fx-padding: 25;">
+
+            <!-- LEFT TOOL CARD -->
+            <VBox fx:id="toolCard"
+                  spacing="25"
+                  prefWidth="250"
+                  style="-fx-background-color: white;
+                         -fx-padding: 25;
+                         -fx-background-radius: 12;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 4);">
+
+                <Label text="Report Tools"
+                       style="-fx-text-fill: #4e73df;
+                              -fx-font-size: 18px;
+                              -fx-font-weight: bold;"/>
+
+                <Separator/>
+
+                <Button text="⬆ Import CSV"
+                        fx:id="importCsvButton"
+                        onAction="#importCsv"
+                        prefHeight="45"
+                        style="-fx-background-color: #4e73df;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+
+                <Button text="⬇ Export CSV"
+                        fx:id="exportCsvButton"
+                        onAction="#exportCsv"
+                        prefHeight="45"
+                        style="-fx-background-color: #1cc88a;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Label text="Manage and export student reports easily."
+                       wrapText="true"
+                       style="-fx-text-fill: #777777; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- RIGHT TABLE CARD -->
+            <VBox fx:id="tableCard"
+                  spacing="15"
+                  style="-fx-background-color: white;
+                         -fx-padding: 20;
+                         -fx-background-radius: 12;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 4);"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="Report Data"
+                       style="-fx-text-fill: #1cc88a;
+                              -fx-font-size: 18px;
+                              -fx-font-weight: bold;"/>
+
+                <TableView fx:id="reportTable"
+                           VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: white;">
+
+                    <columns>
+                        <TableColumn fx:id="reportIdColumn" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="reportNameColumn" text="Name" prefWidth="160"/>
+                        <TableColumn fx:id="reportProgrammeColumn" text="Programme" prefWidth="130"/>
+                        <TableColumn fx:id="reportLevelColumn" text="Level" prefWidth="80"/>
+                        <TableColumn fx:id="reportGpaColumn" text="GPA" prefWidth="80"/>
+                        <TableColumn fx:id="reportStatusColumn" text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>
